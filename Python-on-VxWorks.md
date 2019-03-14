@@ -11,7 +11,7 @@ The safe and secure embedded market where VxWorks is the leader is evolving, and
 
 ## VxWorks and POSIX
 
-VxWorks has gradually evolved to be more POSIX like, but is not a UNIX operating system.  VxWorks utilizes UNIX interface to python, but does not support all the APIs or capabilities needed for all modules, the following Python modules are not supported; spwd, grp, nis, termios, resource, tkinter, curses, dbm, fpectl, readline, posixsubprocess.
+VxWorks has gradually evolved to be more POSIX like, but is not a UNIX operating system.  VxWorks utilizes UNIX interface to CPython, but does not support all the APIs or capabilities needed for all modules, the following CPython modules are not supported; spwd, grp, nis, termios, resource, tkinter, curses, dbm, fpectl, readline.
 
 
 
@@ -77,10 +77,6 @@ Automake nomenclature is non-standard, it refers to the “target system” as t
 
 ·        arm-wrs-vxworks
 
-·        mips-wrs-vxworks
-
- 
-
 Successful cross compilation requires:
 
 1. An installed build-host version of Python in the Path of identical version to the Python being cross-built
@@ -135,12 +131,10 @@ Ideally a configure script is maintained to adapt to cross compilation, in reali
                      ac_cv_c_bigendian=no ;;
                  x86*-vxworks )
                      ac_cv_c_bigendian=no ;;
-                 mips*-vxworks )
-                     ac_cv_c_bigendian=yes ;;
   esac
 ```
 
-Ideally cpython will be modified to be more cross-compile friendly by incremental PRs and the requirement of using a site.config file gradually removed. 
+Ideally CPython will be modified to be more cross-compile friendly by incremental PRs and the requirement of using a site.config file gradually removed. 
 
-# Current Cpython for VxWorks
-This repository was for a Proof of Concept(POC) and is now stale, Please follow [Pixinwr efforts, for current pull requests](https://github.com/pxinwr/cpython)
+# Current CPython for VxWorks
+https://github.com/Wind-River/cpython incremental PRs may come from other users.
